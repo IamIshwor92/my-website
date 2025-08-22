@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your School Name – Official Website</title>
+  <meta name="description" content="Official website of Your School Name – admissions, academics, news, events, and contact information." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230A66C2'/%3E%3Ctext x='50' y='60' text-anchor='middle' font-family='Arial' font-size='48' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1220;          /* page background */
+      --panel: #0f1629;       /* card background */
+      --muted: #a5b0c2;       /* secondary text */
+      --text: #edf2ff;        /* primary text */
+      --brand: #4f8cff;       /* accent */
+      --brand-2: #00d3a7;     /* secondary accent */
+      --ring: rgba(79, 140, 255, 0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --radius-lg: 20px;
+      --maxw: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 600px at 10% -10%, rgba(79,140,255,0.15), transparent),
+                           radial-gradient(1000px 500px at 90% -10%, rgba(0,211,167,0.12), transparent),
+                           var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 92%; max-width: var(--maxw); margin-inline: auto; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(10px);
+      background: rgba(15, 22, 41, 0.8); border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { display: inline-flex; align-items: center; gap: .65rem; font-weight: 800; letter-spacing: .5px; }
+    .logo-badge { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+    nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    nav a { padding: 8px 12px; border-radius: 10px; color: var(--muted); font-weight: 600; }
+    nav a:hover, nav a:focus { color: var(--text); background: rgba(255,255,255,0.06); outline: none; }
+    .nav-actions { display: flex; gap: .6rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      color: var(--text); font-weight: 700; cursor: pointer; transition: transform .06s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { border-color: transparent; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+
+    /* Mobile Menu */
+    .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; }
+    @media (max-width: 900px) {
+      nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0;
+               background: rgba(15,22,41,.98); padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      nav ul.open { display: grid; gap: .5rem; }
+      .menu-toggle { display: inline-flex; }
+    }
+
+    /* Hero */
+    .hero { position: relative; padding: 80px 0 60px; }
+    .hero-grid { display: grid; gap: 2rem; grid-template-columns: 1.15fr 1fr; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 3vw + 1rem, 3.2rem); line-height: 1.1; margin: 0 0 12px; }
+    .hero p { color: var(--muted); margin: 0 0 22px; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 22px; }
+    .stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat .big { font-size: 1.4rem; font-weight: 900; }
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow); }
+    .ticker { display: grid; gap: .6rem; max-height: 240px; overflow: auto; scrollbar-width: thin; }
+    .tick { display: flex; align-items: start; gap: .75rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; }
+    .badge { font-size: .75rem; font-weight: 800; color: #0b1220; background: linear-gradient(135deg, var(--brand), var(--brand-2)); padding: 4px 10px; border-radius: 999px; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .section-title { font-size: clamp(1.3rem, 1.4vw + 1rem, 2rem); margin: 0 0 10px; }
+    .section-lead { color: var(--muted); margin: 0 0 24px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin-top: 0; }
+    .tag { font-size: .7rem; color: var(--text); background: rgba(79,140,255,0.18); padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(79,140,255,0.28); }
+
+    @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .cards { grid-template-columns: 1fr; } }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+    .gallery img { border-radius: 12px; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid rgba(255,255,255,0.08); }
+    @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Table (Events) */
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+    th, td { padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+    th { color: var(--muted); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Contact */
+    .grid { display: grid; gap: 1rem; grid-template-columns: 1.1fr 1fr; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .field { display: grid; gap: .35rem; }
+    input, textarea, select {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--text);
+      padding: 12px 14px; border-radius: 12px; font: inherit; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 6px var(--ring); border-color: var(--brand); }
+    textarea { min-height: 140px; resize: vertical; }
+
+    /* Footer */
+    footer { padding: 36px 0 60px; border-top: 1px solid rgba(255,255,255,0.06); background: linear-gradient(0deg, rgba(255,255,255,0.02), transparent); }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 1rem; }
+    .fine { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* Accessibility tweaks */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <a class="logo" href="#home">
+        <span class="logo-badge" aria-hidden="true">🏫</span>
+        <span>Shree XYZ school</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav>
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#news">News & Events</a></li>
+          <li><a href="#faculty">Faculty</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="#admissions">Download Prospectus</a>
+        <a class="btn primary" href="#contact">Apply / Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="home">
+    <div class="hero-grid">
+      <div>
+        <h1>Inspiring Excellence, Nurturing Character</h1>
+        <p>Welcome to <strong>Your School Name</strong>, where curiosity leads to discovery. From STEM to arts, athletics to community service, we help every learner thrive.</p>
+        <div class="nav-actions">
+          <a class="btn primary" href="#admissions">Start your journey</a>
+          <a class="btn" href="#academics">Explore programs</a>
+        </div>
+        <div class="stat-row" aria-label="Quick facts">
+          <div class="stat"><div class="big">1,200+</div><div>Students</div></div>
+          <div class="stat"><div class="big">98%</div><div>Pass Rate</div></div>
+          <div class="stat"><div class="big">35</div><div>Clubs</div></div>
+          <div class="stat"><div class="big">15:1</div><div>Student–Teacher</div></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Announcements">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.5rem;">
+          <h2 style="margin:0">Latest Announcements</h2>
+          <span class="badge">LIVE</span>
+        </div>
+        <div class="ticker" id="ticker">
+          <div class="tick"><span class="badge">Notice</span> <span>Admissions open for 2025 intake. Apply by <strong>Nov 30</strong>.</span></div>
+          <div class="tick"><span class="badge">Event</span> <span>Science Fair on <strong>Sept 12</strong> – parents welcome.</span></div>
+          <div class="tick"><span class="badge">Holiday</span> <span>School closed on <strong>Oct 2</strong> for public holiday.</span></div>
+          <div class="tick"><span class="badge">Result</span> <span>Term 1 results published on the portal.</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Our School</h2>
+      <p class="section-lead">Founded in 1998, we are a community of learners committed to academic excellence, creativity, and service. Our inclusive campus blends tradition with innovation.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Mission & Values</h3>
+          <p>We cultivate critical thinking, integrity, and compassion. Our values are reflected in everyday learning and leadership opportunities.</p>
+        </article>
+        <article class="card">
+          <h3>Facilities</h3>
+          <p>Modern labs, digital library, sports complex, art studios, and collaborative classrooms designed for project-based learning.</p>
+        </article>
+        <article class="card">
+          <h3>Community</h3>
+          <p>Active parent–teacher association, volunteer programs, and partnerships with local organizations for real-world impact.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academics -->
+  <section id="academics">
+    <div class="container">
+      <h2 class="section-title">Academic Programs</h2>
+      <p class="section-lead">A rich curriculum from early years to senior secondary, aligned with national standards and global best practices.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="tag">Primary</div>
+          <h3>Grades 1–5</h3>
+          <p>Primary level students</p>
+        </article>
+        <article class="card">
+          <div class="tag">Middle</div>
+          <h3>Grades 6–8</h3>
+          <p>Lower secondary level students</p>
+        </article>
+        <article class="card">
+          <div class="tag">Secondary</div>
+          <h3>Grades 9–10</h3>
+          <p>English,Nepali,maths, Science, Social, Computer and Opt Maths; college counseling; competitive exam prep.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions -->
+  <section id="admissions">
+    <div class="container">
+      <h2 class="section-title">Admissions</h2>
+      <p class="section-lead">We welcome applications from curious, kind, and motivated students. Scholarships available for outstanding applicants.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>How to Apply</h3>
+          <ol>
+            <li>Complete the online application form.</li>
+            <li>Upload previous transcripts and certificates.</li>
+            <li>Attend an interview/assessment.</li>
+          </ol>
+          <a class="btn primary" href="#contact">Apply Now</a>
+        </article>
+        <article class="card">
+          <h3>Key Dates (2025 Intake)</h3>
+          <ul>
+            <li>Applications open: <strong>April 1</strong></li>
+            <li>Priority deadline: <strong>May 1</strong></li>
+            <li>Final deadline: <strong>May 15</strong></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Tuition & Aid</h3>
+          <p>Need-based aid and merit scholarships are offered. Fee structure available on request.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Events -->
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">News & Events</h2>
+      <p class="section-lead">Stay up to date with campus life.</p>
+      <div class="cards" style="margin-bottom: 1rem;">
+        <article class="card">
+          <h3>Alumni Talk Series</h3>
+          <p>Distinguished alumni share career journeys with senior students.</p>
+          <a class="btn" href="#">Read more</a>
+        </article>
+        <article class="card">
+          <h3>Inter‑School Sports Meet</h3>
+          <p>Our team secured top positions Essay competition and other different extra curriculum activity.</p>
+          <a class="btn" href="#">Read more</a>
+        </article>
+        <article class="card">
+          <h3>Art Week Exhibition</h3>
+          <p>Student artworks on display in the gallery hall all week.</p>
+          <a class="btn" href="#">Read more</a>
+        </article>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table aria-label="Upcoming events">
+          <thead>
+            <tr><th>Date</th><th>Event</th><th>Venue</th><th>More</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sept 12, 2025</td><td>Science Fair</td><td>Main Auditorium</td><td><a href="#" class="btn">Details</a></td></tr>
+            <tr><td>Oct 05, 2025</td><td>Parent–Teacher Meeting</td><td>Block B</td><td><a href="#" class="btn">Details</a></td></tr>
+            <tr><td>Nov 20, 2025</td><td>Annual Day</td><td>Sports Ground</td><td><a href="#" class="btn">Details</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty -->
+  <section id="faculty">
+    <div class="container">
+      <h2 class="section-title">Meet Our Faculty</h2>
+      <p class="section-lead">Experienced, caring, and creative educators.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Dipen shahi</h3>
+          <p>Principal – 20+ years in education leadership.</p>
+        </article>
+        <article class="card">
+          <h3>Mr.Ishwor Panddey</h3>
+          <p>Head of Science – Robotics & research mentor.</p>
+        </article>
+        <article class="card">
+          <h3>Mr.Shambhu bhatt</h3>
+          <p>Sports Director – National level coach.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Campus Gallery</h2>
+      <p class="section-lead">A glimpse of life at our school.</p>
+      <div class="gallery" aria-label="Photo gallery">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop" alt="Students collaborating in a modern classroom" />
+        <img src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?q=80&w=1200&auto=format&fit=crop" alt="Library with students reading" />
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="School sports ground" />
+        <img src="https://images.unsplash.com/photo-1554755229-ca4470e07232?q=80&w=1200&auto=format&fit=crop" alt="Art studio with paintings" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-lead">Have questions? We'd love to hear from you.</p>
+      <div class="grid">
+        <form class="card" onsubmit="event.preventDefault(); alert('Thanks! We\'ll get back to you soon.');" aria-label="Contact form">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Leo_de pandey" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Iam@example.com" required />
+          </div>
+          <div class="field">
+            <label for="program">Interested Program</label>
+            <select id="program" name="program">
+              <option>Primary (1–5)</option>
+              <option>Middle (6–8)</option>
+              <option>Secondary (9–10)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send Message</button>
+        </form>
+        <div class="card" aria-label="Address and map">
+          <h3>Address</h3>
+          <p>123 School Lane, Your City, 00000</p>
+          <p><strong>Phone:</strong> 9863184534<br/><strong>Email:</strong> info@yourschool.edu</p>
+          <div style="height: 260px; border-radius: 12px; overflow: hidden; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); display:grid; place-items:center;">
+            <p class="fine">Map placeholder – embed Google Map here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:.5rem">
+          <span class="logo-badge" aria-hidden="true">🏫</span>
+          <span>Your School Name</span>
+        </div>
+        <p class="fine">© <span id="year"></span> Your School Name. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p class="fine"><a href="#admissions">Admissions</a> · <a href="#academics">Academics</a> · <a href="#news">Events</a></p>
+      </div>
+      <div>
+        <h4>Downloads</h4>
+        <p class="fine"><a href="#">Prospectus (PDF)</a> · <a href="#">Calendar</a></p>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <p class="fine"><a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">YouTube</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle?.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: Simple auto-scroll for announcements
+    const box = document.getElementById('ticker');
+    let autoScroll;
+    function startScroll(){
+      stopScroll();
+      autoScroll = setInterval(() => {
+        if (!box) return;
+        box.scrollTop = (box.scrollTop + 1) % (box.scrollHeight - box.clientHeight + 1);
+      }, 40);
+    }
+    function stopScroll(){ if (autoScroll) clearInterval(autoScroll); }
+    box?.addEventListener('mouseenter', stopScroll);
+    box?.addEventListener('mouseleave', startScroll);
+    startScroll();
+  </script>
+</body>
+</html>
